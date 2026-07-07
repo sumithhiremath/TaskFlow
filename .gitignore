@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+taskflow.db
+.env
+.vscode/

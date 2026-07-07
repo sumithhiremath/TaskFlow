@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Manage Tasks</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===================== -->
+    <!-- HEADER -->
+    <!-- ===================== -->
+
+    <h1>📋 TaskFlow</h1>
+
+    <p class="subtitle">
+        Manage your daily tasks efficiently
+    </p>
+
+
+    <!-- ===================== -->
+    <!-- FLASH MESSAGES -->
+    <!-- ===================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ===================== -->
+    <!-- STATISTICS -->
+    <!-- ===================== -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>{{ total_tasks }}</h3>
+
+            <p>Total Tasks</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>{{ completed_tasks }}</h3>
+
+            <p>Completed</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>{{ pending_tasks }}</h3>
+
+            <p>Pending</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- PROGRESS BAR -->
+    <!-- ===================== -->
+
+    <div class="progress-container">
+
+        <div
+            class="progress-bar"
+            style="width: {{ progress }}%;">
+
+            {{ progress }}%
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- ADD TASK FORM -->
+    <!-- ===================== -->
+
+    <form
+        action="/"
+        method="POST"
+        class="task-form">
+
+        <input
+            type="text"
+            name="task"
+            placeholder="What do you want to accomplish today?"
+            required>
+
+        <button type="submit">
+
+            Add Task
+
+        </button>
+
+    </form>
+
+
+    <!-- ===================== -->
+    <!-- TASK LIST -->
+    <!-- ===================== -->
+
+    {% if tasks %}
+
+    <ul class="task-list">
+
+        {% for task in tasks %}
+
+        <li>
+
+            <div class="task-info">
+
+                {% if task[2] == 1 %}
+
+                    <span class="completed">
+
+                        ✔ {{ task[1] }}
+
+                    </span>
+
+                {% else %}
+
+                    <span>
+
+                        {{ task[1] }}
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="actions">
+
+                <a href="/edit/{{ task[0] }}">
+
+                    Edit
+
+                </a>
+
+                {% if task[2] == 0 %}
+
+                <a href="/complete/{{ task[0] }}">
+
+                    Complete
+
+                </a>
+
+                {% endif %}
+
+                <a href="/delete/{{ task[0] }}">
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h2>🎉 No Tasks Yet</h2>
+
+        <p>
+
+            Add your first task to get started.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
