@@ -63,4 +63,4 @@ TaskFlow/
 Clone the repository
 
 ```bash
-git clone <https://github.com/sumithhiremath/Taskflow.git>
+git clone <https://github.com/sumithhiremath/TaskFlow.git>
